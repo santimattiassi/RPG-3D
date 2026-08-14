@@ -2,11 +2,13 @@ extends CharacterBody3D
 
 @export var speed := 4.0
 @export var run_speed := 7.0
+@export var mouse_sensitivity := 0.003
 
 @onready var animated_knight = $AnimatedKnight
 @onready var animation_player = $AnimatedKnight/AnimationPlayer
 @onready var attack_area = $AnimatedKnight/AttackArea
-
+@onready var camera_pivot: Node3D = $CameraPivot
+@onready var camera_pitch: Node3D = $CameraPivot/CameraPitch
 
 var is_attacking := false
 var attack_index := 0
@@ -15,6 +17,22 @@ var combo_timer := 0.0
 const COMBO_RESET_TIME := 0.8
 var combo_cooldown := false
 
+func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _unhandled_input(event):
+	if event is InputEventMouseMotion:
+		camera_pivot.rotate_y(-event.relative.x * mouse_sensitivity)
+		camera_pitch.rotate_x(-event.relative.y * mouse_sensitivity)
+
+		camera_pitch.rotation.x = clamp(
+			camera_pitch.rotation.x,
+			deg_to_rad(-60.0),
+			deg_to_rad(30.0)
+		)
+	if event.is_action_pressed("ui_cancel"):
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			
 func _physics_process(_delta):
 
 	# Ataque

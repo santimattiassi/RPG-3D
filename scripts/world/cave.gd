@@ -6,7 +6,7 @@ func _ready() -> void:
 	print(Global.spawn_point)
 
 	if Global.spawn_point == "from_world":
-		$Player.global_position = $SpawnFromWorld.global_position
+		$Player.global_position = $Environment/SpawnFromWorld.global_position
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -19,7 +19,7 @@ func _on_pickup_area_body_entered(body):
 		Global.has_key = true
 		print(Global.has_key)
 		print("¡Conseguiste una llave!")
-		$Key.queue_free()
+		$Environment/Key.queue_free()
 
 func _on_exit_cave_body_entered(body: Node3D) -> void:
 	if body.name == "Player":
